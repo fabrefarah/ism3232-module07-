@@ -59,3 +59,30 @@ def test_classes_on_day_ignores_capital_letters(tmp_path):
     db_file = make_db(tmp_path)
     classes = database.classes_on_day(db_file, "monday")
     assert [item["name"] for item in classes] == ["Cycle"]
+
+
+def test_status_report_counts_bookings(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "booked", "bookings": 5},
+        {"status": "cancelled", "bookings": 1},
+    ]
+
+
+def test_set_spots_left_changes_the_chosen_class(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_spots_left(db_file, "C11", 3)
+    assert database.find_class(db_file, "C11")["spots_left"] == 3
+
+
+def test_set_spots_left_leaves_other_classes_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_spots_left(db_file, "C11", 3)
+    assert database.find_class(db_file, "C10")["spots_left"] == 4
+    assert database.find_class(db_file, "C12")["spots_left"] == 8
+
+
+def test_class_ids_lists_every_class(tmp_path):
+    db_file = make_db(tmp_path)
+    assert database.class_ids(db_file) == ["C10", "C11", "C12", "C13", "C14", "C15"]

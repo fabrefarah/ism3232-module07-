@@ -130,3 +130,27 @@ def reject_request(db_file, number):
 def all_bookings(db_file):
     """Return every booking, in booking ID order."""
     return query_all(db_file, "SELECT * FROM bookings ORDER BY booking_id")
+
+
+def status_report(db_file):
+    """Return how many bookings each status has."""
+    sql = (
+        "SELECT status, COUNT(*) AS bookings FROM bookings "
+        "GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_spots_left(db_file, class_id, spots_left):
+    """Set how many spots are left in one class."""
+    change(
+        db_file,
+        "UPDATE classes SET spots_left = ? WHERE class_id = ?",
+        (spots_left, class_id),
+    )
+
+
+def class_ids(db_file):
+    """Return every class ID, for the staff edit form's dropdown."""
+    rows = query_all(db_file, "SELECT class_id FROM classes ORDER BY class_id")
+    return [row["class_id"] for row in rows]
