@@ -1,7 +1,7 @@
 # agent.py
 # Author: Farah Fabre]
 
-HANDOFF_WORDS = HANDOFF_WORDS = ["injury", "pain", "medical"]
+HANDOFF_WORDS = ["injury", "pain", "medical"]
 MAX_TOOL_ROUNDS = 3
 
 

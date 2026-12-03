@@ -35,3 +35,4 @@ INSERT OR IGNORE INTO bookings (booking_id, member, class_id, status) VALUES
     ('K503', 'Maya Chen', 'C13', 'booked'),
     ('K504', 'Liam Brooks', 'C14', 'cancelled'),
     ('K505', 'Zoe Rivera', 'C15', 'booked');
+
